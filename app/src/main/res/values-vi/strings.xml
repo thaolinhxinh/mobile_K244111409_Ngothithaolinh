@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Tax Amount Full Topping</string>
+  <string name="str_amount_tax_app">Ứng dụng tính thuế</string>
+  <string name="str_salary">Tiền lương </string>
+  <string name="salary_hint">Nhập mức lương</string>
+  <string name="str_dependents_label">Số người phụ thuộc</string>
+  <string name="dependents_hint">Nhập số người phụ thuộc</string>
+</resources>

@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Tax Amount Full Topping</string>
+  <string name="str_amount_tax_app">Amount Tax Application</string>
+  <string name="str_salary">Salary </string>
+  <string name="str_salary_net">Net Salary </string>
+  <string name="str_tax_amount">Tax Amount </string>
+  <string name="str_tax_simple">Tax Simple\n</string>
+  <string name="str_tax_full_topping">Tax Full\n</string>
+  <string name="salary_hint">Enter salary</string>
+  <string name="str_dependents_label">Number of Dependents</string>
+  <string name="dependents_hint">Enter number of dependents</string>
+  <string name="str_close">Close </string>
+  <string name="str_ask_for_close"> Are you sure u want to close? </string>
+  <string name="str_say_yes"> Thoat di </string>
+  <string name="str_say_no"> Khong !!!!!!! </string>
+</resources>

@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Tax Amount Full Topping</string>
+  <string name="str_amount_tax_app">Application de taxe</string>
+  <string name="str_salary">Salaire </string>
+  <string name="salary_hint">Entrer le salaire</string>
+  <string name="str_dependents_label">Nombre de personnes à charge</string>
+  <string name="dependents_hint">Entrer le nombre de personnes à charge</string>
+</resources>
