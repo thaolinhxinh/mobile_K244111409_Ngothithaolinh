@@ -1,0 +1,602 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/calc_background"
+    android:padding="12dp"
+    tools:context=".CalculatorActivity">
+
+    <!-- Display Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/displayCard"
+        android:layout_width="0dp"
+        android:layout_height="140dp"
+        app:cardBackgroundColor="@color/calc_display_bg"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="4dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="16dp">
+
+            <!-- Memory Badge -->
+            <TextView
+                android:id="@+id/txtMemoryStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="M"
+                android:textColor="@color/calc_mem_active"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:visibility="visible" />
+
+            <!-- Equation History / Formula Expression -->
+            <TextView
+                android:id="@+id/txtExpression"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:maxLines="2"
+                android:textColor="@color/calc_text_secondary"
+                android:textSize="18sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/txtMemoryStatus"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="125 x 4 =" />
+
+            <!-- Main Input / Result Display -->
+            <TextView
+                android:id="@+id/txtFormula"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:maxLines="1"
+                android:text="0"
+                android:textColor="@color/calc_text_primary"
+                android:textSize="38sp"
+                android:textStyle="bold"
+                app:autoSizeMaxTextSize="38sp"
+                app:autoSizeMinTextSize="20sp"
+                app:autoSizeTextType="uniform"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Memory Buttons Bar -->
+    <LinearLayout
+        android:id="@+id/memoryLayout"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/displayCard">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMC"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:insetLeft="2dp"
+            android:insetRight="2dp"
+            android:insetTop="2dp"
+            android:insetBottom="2dp"
+            android:onClick="onMemoryClick"
+            android:text="MC"
+            android:textColor="@color/calc_mem_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMR"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:insetLeft="2dp"
+            android:insetRight="2dp"
+            android:insetTop="2dp"
+            android:insetBottom="2dp"
+            android:onClick="onMemoryClick"
+            android:text="MR"
+            android:textColor="@color/calc_mem_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMplus"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:insetLeft="2dp"
+            android:insetRight="2dp"
+            android:insetTop="2dp"
+            android:insetBottom="2dp"
+            android:onClick="onMemoryClick"
+            android:text="M+"
+            android:textColor="@color/calc_mem_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMminus"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:insetLeft="2dp"
+            android:insetRight="2dp"
+            android:insetTop="2dp"
+            android:insetBottom="2dp"
+            android:onClick="onMemoryClick"
+            android:text="M-"
+            android:textColor="@color/calc_mem_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMS"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:insetLeft="2dp"
+            android:insetRight="2dp"
+            android:insetTop="2dp"
+            android:insetBottom="2dp"
+            android:onClick="onMemoryClick"
+            android:text="MS"
+            android:textColor="@color/calc_mem_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnM"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:insetLeft="2dp"
+            android:insetRight="2dp"
+            android:insetTop="2dp"
+            android:insetBottom="2dp"
+            android:onClick="onMemoryClick"
+            android:text="M"
+            android:textColor="@color/calc_mem_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Keypad Table -->
+    <TableLayout
+        android:id="@+id/tableLayout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:stretchColumns="*"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/memoryLayout">
+
+        <!-- Row 1: %, CE, C, Del -->
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnpercent"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="onSpecialFuncClick"
+                android:text="%"
+                android:textColor="@color/calc_btn_fn_text"
+                android:textSize="20sp"
+                app:backgroundTint="@color/calc_btn_fn_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnce"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="onClearEntryClick"
+                android:text="CE"
+                android:textColor="@color/calc_btn_fn_text"
+                android:textSize="18sp"
+                app:backgroundTint="@color/calc_btn_fn_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnc"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="clearData"
+                android:text="C"
+                android:textColor="@color/calc_btn_fn_text"
+                android:textSize="20sp"
+                app:backgroundTint="@color/calc_btn_fn_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btndel"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="backDel"
+                android:text="⌫"
+                android:textColor="@color/calc_btn_fn_text"
+                android:textSize="20sp"
+                app:backgroundTint="@color/calc_btn_fn_bg"
+                app:cornerRadius="24dp" />
+        </TableRow>
+
+        <!-- Row 2: 1/x, x^2, sqrt, / -->
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn1x"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="onSpecialFuncClick"
+                android:text="1/x"
+                android:textColor="@color/calc_btn_fn_text"
+                android:textSize="17sp"
+                app:backgroundTint="@color/calc_btn_fn_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonx2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="onSpecialFuncClick"
+                android:text="x²"
+                android:textColor="@color/calc_btn_fn_text"
+                android:textSize="18sp"
+                app:backgroundTint="@color/calc_btn_fn_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnsqrt"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="onSpecialFuncClick"
+                android:text="√x"
+                android:textColor="@color/calc_btn_fn_text"
+                android:textSize="18sp"
+                app:backgroundTint="@color/calc_btn_fn_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btndevide"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="onOperatorClick"
+                android:text="÷"
+                android:textColor="@color/calc_btn_op_text"
+                android:textSize="24sp"
+                app:backgroundTint="@color/calc_btn_op_bg"
+                app:cornerRadius="24dp" />
+        </TableRow>
+
+        <!-- Row 3: 7, 8, 9, x -->
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn7"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="InputData"
+                android:text="7"
+                android:textColor="@color/calc_btn_num_text"
+                android:textSize="22sp"
+                app:backgroundTint="@color/calc_btn_num_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn8"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="InputData"
+                android:text="8"
+                android:textColor="@color/calc_btn_num_text"
+                android:textSize="22sp"
+                app:backgroundTint="@color/calc_btn_num_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn9"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="InputData"
+                android:text="9"
+                android:textColor="@color/calc_btn_num_text"
+                android:textSize="22sp"
+                app:backgroundTint="@color/calc_btn_num_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnmultiple"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="onOperatorClick"
+                android:text="×"
+                android:textColor="@color/calc_btn_op_text"
+                android:textSize="24sp"
+                app:backgroundTint="@color/calc_btn_op_bg"
+                app:cornerRadius="24dp" />
+        </TableRow>
+
+        <!-- Row 4: 4, 5, 6, - -->
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="InputData"
+                android:text="4"
+                android:textColor="@color/calc_btn_num_text"
+                android:textSize="22sp"
+                app:backgroundTint="@color/calc_btn_num_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn5"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="InputData"
+                android:text="5"
+                android:textColor="@color/calc_btn_num_text"
+                android:textSize="22sp"
+                app:backgroundTint="@color/calc_btn_num_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn6"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="InputData"
+                android:text="6"
+                android:textColor="@color/calc_btn_num_text"
+                android:textSize="22sp"
+                app:backgroundTint="@color/calc_btn_num_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnminus"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="onOperatorClick"
+                android:text="-"
+                android:textColor="@color/calc_btn_op_text"
+                android:textSize="24sp"
+                app:backgroundTint="@color/calc_btn_op_bg"
+                app:cornerRadius="24dp" />
+        </TableRow>
+
+        <!-- Row 5: 1, 2, 3, + -->
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="InputData"
+                android:text="1"
+                android:textColor="@color/calc_btn_num_text"
+                android:textSize="22sp"
+                app:backgroundTint="@color/calc_btn_num_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="InputData"
+                android:text="2"
+                android:textColor="@color/calc_btn_num_text"
+                android:textSize="22sp"
+                app:backgroundTint="@color/calc_btn_num_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="InputData"
+                android:text="3"
+                android:textColor="@color/calc_btn_num_text"
+                android:textSize="22sp"
+                app:backgroundTint="@color/calc_btn_num_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnplus"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="onOperatorClick"
+                android:text="+"
+                android:textColor="@color/calc_btn_op_text"
+                android:textSize="24sp"
+                app:backgroundTint="@color/calc_btn_op_bg"
+                app:cornerRadius="24dp" />
+        </TableRow>
+
+        <!-- Row 6: +/-, 0, ., = -->
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btncongtru"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="onSpecialFuncClick"
+                android:text="+/-"
+                android:textColor="@color/calc_btn_num_text"
+                android:textSize="20sp"
+                app:backgroundTint="@color/calc_btn_num_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn0"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="InputData"
+                android:text="0"
+                android:textColor="@color/calc_btn_num_text"
+                android:textSize="22sp"
+                app:backgroundTint="@color/calc_btn_num_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btndot"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="InputData"
+                android:text="."
+                android:textColor="@color/calc_btn_num_text"
+                android:textSize="22sp"
+                app:backgroundTint="@color/calc_btn_num_bg"
+                app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnequal"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:insetLeft="4dp"
+                android:insetTop="4dp"
+                android:insetRight="4dp"
+                android:insetBottom="4dp"
+                android:onClick="onEqualClick"
+                android:text="="
+                android:textColor="@color/calc_btn_equal_text"
+                android:textSize="26sp"
+                app:backgroundTint="@color/calc_btn_equal_bg"
+                app:cornerRadius="24dp" />
+        </TableRow>
+
+    </TableLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
