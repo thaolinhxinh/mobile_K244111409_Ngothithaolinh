@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Calculator Theme Colors (Modern Sleek Dark UI) -->
+    <color name="calc_background">#17181C</color>
+    <color name="calc_display_bg">#21232B</color>
+    <color name="calc_text_primary">#FFFFFF</color>
+    <color name="calc_text_secondary">#9DA0A8</color>
+    <color name="calc_btn_num_bg">#2A2C36</color>
+    <color name="calc_btn_num_text">#FFFFFF</color>
+    <color name="calc_btn_fn_bg">#363946</color>
+    <color name="calc_btn_fn_text">#00E5FF</color>
+    <color name="calc_btn_op_bg">#3E4253</color>
+    <color name="calc_btn_op_text">#FF9D00</color>
+    <color name="calc_btn_equal_bg">#FF9D00</color>
+    <color name="calc_btn_equal_text">#FFFFFF</color>
+    <color name="calc_mem_bg">#252730</color>
+    <color name="calc_mem_text">#8AB4F8</color>
+    <color name="calc_mem_active">#FFD54F</color>
+</resources>
